@@ -1,36 +1,44 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
     background: linear-gradient(135deg, #315df5, #673de6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     color: #222;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px 0 0;
 }
 
-
-
-
+/* Main container */
 .container {
     width: 90%;
     max-width: 1100px;
-    background: #ffffff;
+    margin: auto;
+    background: #fff;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
 }
 
-
-
-
+/* Navigation */
 nav {
-    height: 60px;
+    min-height: 60px;
     background: #061b58;
     display: flex;
     align-items: center;
@@ -42,9 +50,6 @@ nav {
     color: white;
     font-size: 18px;
     font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 7px;
 }
 
 .menu {
@@ -54,13 +59,9 @@ nav {
     gap: 28px;
 }
 
-.menu li {
-    display: inline-block;
-}
-
 .menu a {
     text-decoration: none;
-    color: #ffffff;
+    color: white;
     font-size: 12px;
     transition: 0.3s;
 }
@@ -75,24 +76,22 @@ nav {
     border-radius: 5px;
 }
 
-
-
-
+/* Main content */
 .content {
     display: flex;
+    align-items: stretch;
+    justify-content: center;
     min-height: 510px;
 }
 
-
-
-
+/* Login section */
 .login-section {
     width: 50%;
-    background: #ffffff;
-    padding: 55px 55px 35px;
+    background: white;
+    padding: 40px 55px;
 }
 
-.login-section h1 {
+.login-section h2 {
     font-size: 21px;
     color: #17233f;
     margin-bottom: 8px;
@@ -104,9 +103,7 @@ nav {
     margin-bottom: 28px;
 }
 
-
-
-
+/* Form */
 form {
     width: 100%;
 }
@@ -120,7 +117,9 @@ form > label {
 }
 
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input[type="tel"] {
+    display: block;
     width: 100%;
     height: 39px;
     border: 1px solid #e0e2e8;
@@ -133,8 +132,7 @@ input[type="password"] {
     background: #fff;
 }
 
-input[type="email"]:focus,
-input[type="password"]:focus {
+input:focus {
     border-color: #5265ed;
     box-shadow: 0 0 0 2px rgba(82, 101, 237, 0.1);
 }
@@ -143,8 +141,7 @@ input::placeholder {
     color: #a9adb5;
 }
 
-
-
+/* Remember and forgot password */
 .options {
     display: flex;
     justify-content: space-between;
@@ -172,13 +169,7 @@ input::placeholder {
     font-weight: 600;
 }
 
-.options a:hover {
-    text-decoration: underline;
-}
-
-
-
-
+/* Login button */
 .login-button {
     width: 100%;
     height: 39px;
@@ -197,9 +188,7 @@ input::placeholder {
     box-shadow: 0 5px 15px rgba(76, 72, 220, 0.3);
 }
 
-
-
-
+/* Divider */
 .divider {
     display: flex;
     align-items: center;
@@ -221,9 +210,7 @@ input::placeholder {
     white-space: nowrap;
 }
 
-
-
-
+/* Social buttons */
 .social-buttons {
     display: flex;
     gap: 10px;
@@ -232,13 +219,12 @@ input::placeholder {
 .social {
     width: 50%;
     height: 37px;
-    background: #ffffff;
+    background: white;
     border: 1px solid #e3e3e3;
     border-radius: 5px;
     color: #555;
     font-size: 10px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .social:hover {
@@ -246,9 +232,7 @@ input::placeholder {
     border-color: #b9b5f5;
 }
 
-
-
-
+/* Signup */
 .signup {
     text-align: center;
     margin-top: 22px;
@@ -262,43 +246,35 @@ input::placeholder {
     text-decoration: none;
 }
 
-.signup a:hover {
-    text-decoration: underline;
-}
-
-
-
-
+/* Welcome section */
 .welcome-section {
     width: 50%;
     background: linear-gradient(135deg, #f2f0ff, #f8f7ff);
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
     padding: 40px;
-    position: relative;
 }
-
-
 
 .illustration {
     width: 90px;
     height: 90px;
     border-radius: 20px;
     background: linear-gradient(135deg, #6847ec, #8c72f5);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     font-size: 42px;
     margin-bottom: 25px;
     box-shadow: 0 12px 25px rgba(95, 70, 220, 0.25);
     transform: rotate(-2deg);
 }
-
-
-
 
 .welcome-section h2 {
     font-size: 18px;
@@ -313,9 +289,7 @@ input::placeholder {
     color: #777;
 }
 
-
-
-
+/* Dots */
 .dots {
     display: flex;
     gap: 7px;
@@ -335,11 +309,18 @@ input::placeholder {
     background: #6749e8;
 }
 
+/* Footer */
+footer {
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    padding: 18px 10px;
+    margin-top: auto;
+}
 
-
-
+/* Tablet */
 @media (max-width: 850px) {
-
     .container {
         width: 94%;
     }
@@ -357,7 +338,7 @@ input::placeholder {
     }
 
     .login-section {
-        padding: 40px 35px;
+        padding: 35px 25px;
     }
 
     .welcome-section {
@@ -365,19 +346,18 @@ input::placeholder {
     }
 }
 
-
+/* Mobile */
 @media (max-width: 650px) {
-
     body {
-        padding: 20px 0;
+        padding: 20px 0 0;
     }
 
     .container {
         width: 92%;
+        margin: auto;
     }
 
     nav {
-        height: auto;
         padding: 15px;
         flex-direction: column;
         gap: 15px;
@@ -406,5 +386,8 @@ input::placeholder {
         min-height: 300px;
         padding: 35px 20px;
     }
-}
 
+    footer {
+        padding: 18px 10px;
+    }
+}
